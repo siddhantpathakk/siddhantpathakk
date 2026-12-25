@@ -6,36 +6,52 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* One ground, one ink, one accent field. Dark mode swaps the values, never the class names. */
+/* Code-review palette. Dark mode swaps the values, never the class names. */
 :root {
-  --g: #efefed; /* ground */
-  --s: #e1e1de; /* surface: one tone step from the ground */
-  --i: #111214; /* ink */
-  --m: #55585f; /* soft ink for secondary notes */
-  --f: #1a45d6; /* field: the one accent, used for whole bands and the action */
-  --fi: #f6f6f4; /* ink on the field */
-  --a: #1a45d6; /* link colour */
+  --g: #fbfbfa; /* ground */
+  --s: #eeefec; /* surface: file header bars */
+  --i: #16181b; /* ink */
+  --m: #54585f; /* soft ink */
+  --r: #dcded9; /* rules and file borders */
+  --f: #1a45d6; /* filled action */
+  --fi: #f6f6f4; /* ink on the fill */
+  --a: #1a45d6; /* link */
+  --add: #116329; /* "+" sign and count */
+  --del: #a40e26; /* "-" sign and count */
+  --add-bg: #dcf2e1;
+  --del-bg: #fbe3e4;
 }
 
 .dark {
-  --g: #0e0f11;
-  --s: #1a1c20;
-  --i: #ececea;
-  --m: #9a9ea6;
+  --g: #101113;
+  --s: #191b1e;
+  --i: #e8e8e6;
+  --m: #9b9fa7;
+  --r: #2a2c31;
   --f: #2c55ee;
   --fi: #f6f6f4;
-  --a: #8aa2ff;
+  --a: #8fa6ff;
+  --add: #56d364;
+  --del: #ff8a84;
+  --add-bg: #142a1b;
+  --del-bg: #331a1d;
 }
 
 @theme inline {
   --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --color-ground: var(--g);
   --color-surface: var(--s);
   --color-ink: var(--i);
   --color-soft: var(--m);
+  --color-rule: var(--r);
   --color-field: var(--f);
   --color-field-ink: var(--fi);
   --color-accent: var(--a);
+  --color-add: var(--add);
+  --color-del: var(--del);
+  --color-add-bg: var(--add-bg);
+  --color-del-bg: var(--del-bg);
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -54,7 +70,7 @@ html.dark {
 
 body {
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   letter-spacing: -0.005em;
   background-color: var(--g);
@@ -103,6 +119,87 @@ button {
 ::selection {
   background-color: var(--f);
   color: var(--fi);
+}
+
+/* Diff files and lines (DiffFile.astro, DiffLine.astro). */
+.diff-file {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  margin-top: 1.25rem;
+  border: 1px solid var(--r);
+  border-radius: 8px;
+  overflow: clip;
+  counter-reset: line;
+}
+
+.diff-file:target {
+  border-color: var(--a);
+}
+
+.diff-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.875rem;
+  background: var(--s);
+  border-bottom: 1px solid var(--r);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.diff-head h2,
+.diff-head h3 {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ln {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.1875rem 0.875rem;
+  transition: background-color 250ms var(--ease-out-strong);
+}
+
+/* Line numbers are decoration: the empty alt text keeps them out of screen readers. */
+.ln::before {
+  counter-increment: line;
+  content: counter(line);
+  content: counter(line) / "";
+  flex: none;
+  width: 2ch;
+  text-align: right;
+  font: 0.8125rem/1.85 var(--font-mono);
+  color: var(--m);
+}
+
+.ln-sign {
+  flex: none;
+  width: 1ch;
+  font-family: var(--font-mono);
+}
+
+.ln-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ln.add { background-color: var(--add-bg); }
+.ln.del { background-color: var(--del-bg); }
+.ln.add .ln-sign { color: var(--add); }
+.ln.del .ln-sign { color: var(--del); }
+
+.ln.del .ln-text {
+  text-decoration: line-through;
+  text-decoration-color: var(--m);
+  transition: text-decoration-color 250ms var(--ease-out-strong) 150ms;
+}
+
+.ln.wait { background-color: transparent; }
+.ln.wait .ln-text { text-decoration-color: transparent; }
+
+@media (max-width: 40rem) {
+  .ln { gap: 0.5rem; padding-inline: 0.625rem; }
+  .ln::before { display: none; }
 }
 
 /* Cross-document crossfade between pages. */

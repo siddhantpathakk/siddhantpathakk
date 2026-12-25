@@ -1,57 +1,108 @@
 ---
+/** Experience or education drawn as entries in `git log --graph`. */
 import type { ExperienceItem, EducationItem } from '../data/experience';
 
 interface Props {
-  items: ExperienceItem[] | EducationItem[];
+  items: (ExperienceItem | EducationItem)[];
+  /** Project pages listed under the current role. */
+  files?: { title: string; href: string }[];
 }
 
-const { items } = Astro.props;
+const { items, files = [] } = Astro.props;
 
-function isExperience(item: ExperienceItem | EducationItem): item is ExperienceItem {
-  return (item as ExperienceItem).role !== undefined;
-}
-
-type Segment = { type: 'text'; value: string } | { type: 'link'; value: string; href: string };
-
-function linkify(text: string, links?: { label: string; href: string }[]): Segment[] {
-  if (!links?.length) return [{ type: 'text', value: text }];
+function linkify(text: string, links: { label: string; href: string }[] = []) {
+  if (!links.length) return [{ value: text, href: undefined }];
   const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const pattern = new RegExp(`(${links.map((l) => escapeRegex(l.label)).join('|')})`, 'g');
-  const hrefByLabel = new Map(links.map((l) => [l.label, l.href]));
-  return text.split(pattern).map((part) =>
-    hrefByLabel.has(part)
-      ? { type: 'link', value: part, href: hrefByLabel.get(part)! }
-      : { type: 'text', value: part },
-  );
+  return text.split(pattern).map((value) => ({ value, href: links.find((l) => l.label === value)?.href }));
 }
 ---
 
-<ol class="space-y-8">
+<ol class="log mt-3">
   {items.map((item) => (
-    <li>
-      <p class="text-[15px] text-soft">{item.period}</p>
-      {isExperience(item) ? (
+    <li class:list={['commit', 'role' in item && item.current && 'head']}>
+      <p class="flex flex-wrap items-center gap-x-2 font-mono text-[13px] text-soft">
+        <span>{item.period}</span>
+        {'role' in item && item.current && <span class="ref" aria-hidden="true">HEAD</span>}
+      </p>
+      {'role' in item ? (
         <>
-          <p class="font-semibold">
-            {item.role},
+          <h3 class="font-semibold">{item.role}</h3>
+          <p>
             {item.companyUrl ? <a href={item.companyUrl} class="link">{item.company}</a> : item.company}
           </p>
-          <ul class="mt-2 list-disc space-y-1.5 pl-5 marker:text-soft">
+          <ul class="mt-2 max-w-[66ch] list-disc space-y-1.5 pl-5 marker:text-soft">
             {item.highlights.map((h) => (
               <li>
                 {linkify(h, item.links).map((seg) =>
-                  seg.type === 'link' ? <a href={seg.href} class="link">{seg.value}</a> : <>{seg.value}</>,
+                  seg.href ? <a href={seg.href} class="link">{seg.value}</a> : seg.value,
                 )}
               </li>
             ))}
           </ul>
+          {item.current && files.length > 0 && (
+            <div class="mt-4">
+              <p class="font-semibold">Project pages</p>
+              <ul class="mt-1 flex flex-wrap gap-x-5">
+                {files.map((f) => (
+                  <li><a href={f.href} class="link inline-block py-1">{f.title}</a></li>
+                ))}
+              </ul>
+            </div>
+          )}
         </>
       ) : (
         <>
-          <p class="font-semibold">{item.degree}, {item.institution}</p>
-          {item.detail && <p class="mt-1">{item.detail}</p>}
+          <h3 class="font-semibold">{item.degree}</h3>
+          <p>{item.institution}</p>
+          {item.detail && <p class="mt-2 max-w-[66ch] text-soft">{item.detail}</p>}
         </>
       )}
     </li>
   ))}
 </ol>
+
+<style>
+  .commit {
+    position: relative;
+    padding: 0 0 1.75rem 1.5rem;
+  }
+  .commit:last-child {
+    padding-bottom: 0;
+  }
+  /* The graph: a rail through every entry and a node per commit. Decorative, so drawn in CSS. */
+  .commit::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0.5rem;
+    bottom: -0.5rem;
+    width: 1px;
+    background: var(--r);
+  }
+  .commit:last-child::before {
+    bottom: 0;
+  }
+  .commit::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.4rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 2px solid var(--m);
+    background: var(--g);
+  }
+  .commit.head::after {
+    border-color: var(--a);
+    background: var(--a);
+  }
+  .ref {
+    border: 1px solid var(--a);
+    border-radius: 4px;
+    padding: 0 0.375rem;
+    color: var(--a);
+    line-height: 1.5;
+  }
+</style>

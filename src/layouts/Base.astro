@@ -1,21 +1,24 @@
 ---
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
-import fontLatin from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
+import fontLatin from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** Wider column, for pages with a file-tree sidebar. */
+  wide?: boolean;
 }
 
 const {
   title = 'Siddhant Pathak · Senior Data Scientist',
   description = 'Senior Data Scientist at Singapore Airlines — GenAI infrastructure, LLM gateways, RAG, and graph neural network research.',
   noindex = false,
+  wide = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -29,9 +32,8 @@ const ogImageUrl = new URL(ogImage.src, Astro.site).href;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#efefed" />
+    <meta name="theme-color" content="#fbfbfa" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -52,10 +54,11 @@ const ogImageUrl = new URL(ogImage.src, Astro.site).href;
         } catch {}
         const dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('dark', dark);
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0e0f11' : '#efefed');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#101113' : '#fbfbfa');
       })();
     </script>
     <slot name="head" />
+    <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
   </head>
   <body class="bg-ground text-ink">
     <a
@@ -64,10 +67,10 @@ const ogImageUrl = new URL(ogImage.src, Astro.site).href;
     >
       Skip to content
     </a>
-    <Header />
-    <main id="main" class="mx-auto max-w-[44rem] px-5">
+    <Header wide={wide} />
+    <main id="main" class:list={['mx-auto px-5', wide ? 'max-w-[68rem]' : 'max-w-[52rem]']}>
       <slot />
     </main>
-    <Footer />
+    <Footer wide={wide} />
   </body>
 </html>

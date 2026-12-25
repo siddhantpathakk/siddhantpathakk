@@ -12,7 +12,7 @@ export const site = {
   shortBio:
     'NTU Computer Science graduate researching graph neural networks for recommender systems, currently shipping production GenAI at Singapore Airlines.',
   resumeUrl: '/resume.pdf',
-  email: 'siddhantpathak.applications@gmail.com',
+  email: 'siddhantpathakkk@gmail.com',
   photos: {
     avatar,
     graduation,
@@ -21,6 +21,6 @@ export const site = {
     github: 'https://github.com/siddhantpathakk',
     linkedin: 'https://www.linkedin.com/in/siddhantpathakk',
     x: 'https://x.com/siddhantpathakk',
-    email: 'mailto:siddhantpathak.applications@gmail.com',
+    email: 'mailto:siddhantpathakkk@gmail.com',
   },
 };

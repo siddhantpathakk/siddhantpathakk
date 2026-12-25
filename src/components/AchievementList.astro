@@ -4,27 +4,29 @@ import Photo from './Photo.astro';
 
 interface Props {
   items: Award[];
+  /** Year and title only, for the resume. */
+  compact?: boolean;
 }
 
-const { items } = Astro.props;
+const { items, compact = false } = Astro.props;
 ---
 
-<ul class="space-y-8">
+<ul class="mt-2 divide-y divide-rule">
   {items.map((item) => (
-    <li class="grid gap-4 sm:grid-cols-[1fr_9rem] sm:items-start">
+    <li class:list={['grid gap-x-4 gap-y-1 py-3 sm:grid-cols-[6rem_1fr_auto]', !(item.period ?? item.year) && 'items-baseline']}>
+      <p class="font-mono text-[13px] leading-6 text-soft">{item.period ?? item.year}</p>
       <div>
-        {item.year && <p class="text-[15px] text-soft">{item.year}</p>}
         <p class="font-semibold">{item.title}</p>
-        {item.detail && <p class="mt-1">{item.detail}</p>}
+        {!compact && item.detail && <p class="max-w-[52ch] text-soft">{item.detail}</p>}
       </div>
-      {item.image && (
+      {!compact && item.image && (
         <Photo
           src={item.image.src}
           alt={item.image.alt}
           width={288}
-          sizes="(min-width: 640px) 9rem, 100vw"
+          sizes="(min-width: 640px) 9rem, 18rem"
           aspect="landscape"
-          class="max-w-xs sm:max-w-none"
+          class="mt-2 w-full max-w-72 rounded-md sm:mt-0 sm:w-36"
         />
       )}
     </li>

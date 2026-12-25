@@ -1,0 +1,33 @@
+---
+interface Props {
+  type?: 'context' | 'add' | 'del';
+  as?: 'div' | 'li' | 'p';
+}
+
+const { type = 'context', as: Tag = 'div' } = Astro.props;
+const sign = { context: '', add: '+', del: '-' }[type];
+const label = { context: '', add: 'After:', del: 'Before:' }[type];
+---
+
+<Tag class:list={['ln', type !== 'context' && type]}>
+  <span class="ln-sign" aria-hidden="true">{sign}</span>
+  <span class="ln-text">{label && <span class="sr-only">{label} </span>}<slot /></span>
+</Tag>
+
+<script>
+  // Highlight and strikethrough draw in on scroll. Without JS or with reduced motion they are simply there.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries
+        .filter((e) => e.isIntersecting)
+        .forEach((e, i) => {
+          io.unobserve(e.target);
+          setTimeout(() => e.target.classList.remove('wait'), 150 + i * 80);
+        });
+    });
+    document.querySelectorAll('.ln.add, .ln.del').forEach((line) => {
+      line.classList.add('wait');
+      io.observe(line);
+    });
+  }
+</script>

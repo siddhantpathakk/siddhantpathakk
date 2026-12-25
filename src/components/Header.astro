@@ -1,28 +1,38 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
+import { site } from '../data/site';
+
+const { wide = false } = Astro.props;
 
 const links = [
   { href: '/', label: 'Home' },
   { href: '/projects/', label: 'Projects' },
+  { href: '/research/', label: 'Research' },
   { href: '/resume/', label: 'Resume' },
 ];
 
 const strip = (path: string) => path.replace(/\/$/, '') || '/';
 const normalized = strip(Astro.url.pathname);
-const isActive = (href: string) => normalized === strip(href);
+const isActive = (href: string) =>
+  normalized === strip(href) || (href !== '/' && normalized.startsWith(href));
 ---
 
 <header class="bg-ground [view-transition-name:site-header]">
-  <nav aria-label="Main" class="mx-auto flex max-w-[44rem] items-center justify-center gap-1 px-5 pt-3 text-[15px]">
-    {links.map((l) => (
-      <a
-        href={l.href}
-        aria-current={isActive(l.href) ? 'page' : undefined}
-        class="inline-flex h-11 items-center px-3 text-soft hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink"
-      >
-        {l.label}
-      </a>
-    ))}
-    <ThemeToggle />
-  </nav>
+  <div class:list={['mx-auto px-5', wide ? 'max-w-[68rem]' : 'max-w-[52rem]']}>
+    <div class="flex flex-wrap items-center justify-between gap-x-4 border-b border-rule py-2 text-[15px]">
+      <a href="/" class="inline-flex h-11 items-center font-bold">{site.name}</a>
+      <nav aria-label="Main" class="-mx-2 flex items-center">
+        {links.map((l) => (
+          <a
+            href={l.href}
+            aria-current={isActive(l.href) ? 'page' : undefined}
+            class="inline-flex h-11 items-center px-2 text-soft hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink"
+          >
+            {l.label}
+          </a>
+        ))}
+        <ThemeToggle />
+      </nav>
+    </div>
+  </div>
 </header>

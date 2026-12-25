@@ -1,0 +1,28 @@
+---
+interface Props {
+  /** File name shown in the header bar, e.g. "work/ai-agent-platform". It is the block's heading. */
+  path: string;
+  id?: string;
+  href?: string;
+  level?: 2 | 3;
+  /** Line counts for the header; omit on neutral files. */
+  added?: number;
+  removed?: number;
+}
+
+const { path, id, href, level = 2, added = 0, removed = 0 } = Astro.props;
+const Heading = `h${level}` as 'h2' | 'h3';
+---
+
+<section id={id} class="diff-file">
+  <header class="diff-head">
+    <Heading>{href ? <a href={href}>{path}</a> : path}</Heading>
+    {(added > 0 || removed > 0) && (
+      <p>
+        {added > 0 && <span class="text-add">+{added}<span class="sr-only"> added</span></span>}
+        {removed > 0 && <span class="ml-2 text-del">-{removed}<span class="sr-only"> removed</span></span>}
+      </p>
+    )}
+  </header>
+  <slot />
+</section>

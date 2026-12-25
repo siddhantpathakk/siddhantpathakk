@@ -1,28 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHeader from '../components/PageHeader.astro';
-import Arrow from '../components/Arrow.astro';
+import DiffFile from '../components/DiffFile.astro';
+import DiffLine from '../components/DiffLine.astro';
 
 const links = [
-  { href: '/', label: 'Home' },
-  { href: '/projects/', label: 'Projects' },
-  { href: '/resume/', label: 'Resume' },
+  { href: '/', label: 'Home', note: 'the summary' },
+  { href: '/projects/', label: 'Projects', note: 'work, research and side projects' },
+  { href: '/research/', label: 'Research', note: 'questions, methods, results and awards' },
+  { href: '/resume/', label: 'Resume', note: 'experience, education, skills and the PDF' },
 ];
 ---
 
 <Base title="Page not found · Siddhant Pathak" description="This page doesn’t exist." noindex>
-  <PageHeader
-    title="Page not found"
-    lede="That page doesn’t exist, or it moved when the site was reorganised. Skills and awards now live on the resume page."
-  />
-  <ul class="flex flex-wrap gap-x-6 gap-y-3 pb-24">
-    {links.map((l) => (
-      <li>
-        <a href={l.href} class="group inline-flex items-center gap-1.5 font-semibold underline decoration-2 hover:no-underline">
-          {l.label}
-          <Arrow />
-        </a>
-      </li>
-    ))}
-  </ul>
+  <header class="pt-8">
+    <p class="mb-2 break-all font-mono text-[13px] text-soft" aria-hidden="true">$ git checkout <span id="missing">page</span></p>
+    <h1 class="font-mono text-[18px] font-bold leading-snug sm:text-xl">fatal: pathspec did not match any files</h1>
+    <p class="mt-2 max-w-[62ch]">That page does not exist, or it moved. These ones do:</p>
+  </header>
+
+  <nav aria-label="Pages on this site" class="pb-12">
+    <DiffFile path="git ls-files">
+      <ul class="py-1">
+        {links.map((l) => (
+          <DiffLine as="li">
+            <a href={l.href} class="link inline-block py-0.5 font-semibold">{l.label}</a><span class="text-soft">: {l.note}</span>
+          </DiffLine>
+        ))}
+      </ul>
+    </DiffFile>
+  </nav>
 </Base>
+
+<script>
+  // textContent, so whatever is in the address bar stays text.
+  document.getElementById('missing')!.textContent = location.pathname;
+</script>

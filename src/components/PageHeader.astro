@@ -2,12 +2,15 @@
 interface Props {
   title: string;
   lede?: string;
+  /** Terminal command shown above the title, without the "$". Decorative. */
+  command?: string;
 }
 
-const { title, lede } = Astro.props;
+const { title, lede, command } = Astro.props;
 ---
 
-<header class="pb-10 pt-12 text-center">
-  <h1 class="text-4xl font-bold tracking-tight">{title}</h1>
-  {lede && <p class="mt-3 text-soft">{lede}</p>}
+<header class="pb-6 pt-8">
+  {command && <p class="mb-2 font-mono text-[13px] text-soft" aria-hidden="true">$ {command}</p>}
+  <h1 class="text-2xl font-bold tracking-tight">{title}</h1>
+  {lede && <p class="mt-2 max-w-[62ch] text-soft">{lede}</p>}
 </header>

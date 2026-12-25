@@ -1,33 +1,92 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import WorkProjectCard from '../components/WorkProjectCard.astro';
+import DiffFile from '../components/DiffFile.astro';
+import { projectFiles } from '../data/files';
 import { projects } from '../data/projects';
 import { workProjects } from '../data/work';
+
+const notes = {
+  work: 'Production GenAI and ML at Singapore Airlines. Figures as of December 2026, rounded.',
+  research: 'Graph neural networks, speech, sports analytics and misinformation.',
+  side: 'Personal builds, hackathons and team projects.',
+};
+
+const groups = (['work', 'research', 'side'] as const).map((group) => ({
+  group,
+  note: notes[group],
+  rows: projectFiles
+    .filter((f) => f.group === group)
+    .map((f) => {
+      const work = workProjects.find((p) => p.slug === f.slug);
+      const other = projects.find((p) => p.slug === f.slug);
+      const [name, subtitle] = f.title.split(' — ');
+      return {
+        ...f,
+        name,
+        text: work?.pitch ?? subtitle ?? other?.summary,
+        meta: other && [other.year, ...other.tags].filter(Boolean).join(' · '),
+        figure: work?.figure,
+      };
+    }),
+}));
 ---
 
 <Base
   title="Projects · Siddhant Pathak"
-  description="Production GenAI at Singapore Airlines, plus research and side projects in graph neural networks and applied ML."
+  description="Production GenAI and ML at Singapore Airlines, plus research and side projects in graph neural networks and applied ML."
 >
   <PageHeader
-    title="Things I’ve built"
-    lede="Production GenAI systems at Singapore Airlines, plus research and side projects spanning graph neural networks, agents, sports analytics, and applied ML."
+    command="tree projects/"
+    title="Projects"
+    lede="Production GenAI and ML systems at Singapore Airlines, plus research and side projects. Each one opens as a file."
   />
 
-  <section aria-labelledby="at-sia" class="pb-10">
-    <h2 id="at-sia" class="text-xl font-semibold tracking-tight">At Singapore Airlines</h2>
-    <div class="mt-2">
-      {workProjects.map((p) => <WorkProjectCard project={p} />)}
-    </div>
-    <p class="text-[15px] text-soft">Figures as of October 2026, rounded.</p>
-  </section>
+  <nav aria-label="Project groups" class="flex flex-wrap gap-x-5 font-mono text-[13px]">
+    {groups.map((g) => (
+      <a href={`#${g.group}`} class="link inline-flex min-h-11 items-center">
+        {g.group}/ ({g.rows.length})
+      </a>
+    ))}
+  </nav>
 
-  <section aria-labelledby="research" class="pb-12">
-    <h2 id="research" class="text-xl font-semibold tracking-tight">Research &amp; side projects</h2>
-    <div class="mt-2">
-      {projects.map((p) => <ProjectCard project={p} />)}
-    </div>
-  </section>
+  <div class="pb-12">
+    {groups.map((g) => (
+      <DiffFile path={`${g.group}/`} id={g.group}>
+        <p class="border-b border-rule px-3.5 py-2 text-[13px] text-soft">{g.note}</p>
+        <ul>
+          {g.rows.map((row, i) => (
+            <li id={row.slug} class="row relative flex gap-3 border-b border-rule px-3.5 py-3 last:border-b-0 hover:bg-surface">
+              <span class="hidden flex-none font-mono text-[13px] leading-6 text-soft sm:block" aria-hidden="true">
+                {i === g.rows.length - 1 ? '└──' : '├──'}
+              </span>
+              <div class="min-w-0 flex-1 sm:flex sm:justify-between sm:gap-6">
+                <div class="min-w-0">
+                  <h3 class="font-semibold">
+                    {/* The ::after stretches the link over the whole row. */}
+                    <a href={row.href} class="after:absolute after:inset-0">{row.name}</a>
+                  </h3>
+                  <p class="font-mono text-[13px] text-soft wrap-anywhere">{row.slug}</p>
+                  {row.text && <p class="mt-1">{row.text}</p>}
+                  {row.meta && <p class="mt-1 text-[13px] text-soft">{row.meta}</p>}
+                </div>
+                {row.figure && (
+                  <p class="mt-1 flex-none text-[13px] text-soft sm:mt-0 sm:w-36 sm:text-right">
+                    <span class="font-semibold text-ink sm:block sm:text-[15px]">{row.figure.value}</span> {row.figure.label}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </DiffFile>
+    ))}
+  </div>
 </Base>
+
+<style>
+  .row:target {
+    background: var(--s);
+    box-shadow: inset 3px 0 0 var(--a);
+  }
+</style>

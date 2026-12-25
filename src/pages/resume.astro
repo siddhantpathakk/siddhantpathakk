@@ -9,63 +9,49 @@ import { site } from '../data/site';
 import { experience, education } from '../data/experience';
 import { awards } from '../data/achievements';
 import { skills } from '../data/skills';
+import { projectFiles } from '../data/files';
 
-const sectionHeading = 'text-xl font-semibold tracking-tight';
+const workFiles = projectFiles.filter((f) => f.group === 'work');
+const sectionHeading = 'text-lg font-semibold tracking-tight';
 ---
 
 <Base
   title="Resume · Siddhant Pathak"
-  description="Experience, education, awards, skills, and a downloadable PDF resume."
+  description="Experience, education, skills and awards, with a downloadable PDF resume."
 >
   <PageHeader
     title="Resume"
-    lede="Where I’ve worked and studied, what I’ve won, and the tools I reach for. For the formatted PDF, use the buttons below."
+    command="git log --graph"
+    lede="Work, study, skills and awards. The same story is available as a formatted PDF."
   />
 
-  <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 pb-10">
-    <Button href={site.resumeUrl} download>
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-        <polyline points="7 10 12 15 17 10"/>
-        <line x1="12" y1="15" x2="12" y2="3"/>
-      </svg>
-      Download PDF
-    </Button>
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pb-8">
+    <Button href={site.resumeUrl} download>Download PDF</Button>
     <Button href={site.resumeUrl} target="_blank" rel="noopener" variant="secondary">
-      Open in new tab
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-        <polyline points="15 3 21 3 21 9"/>
-        <line x1="10" y1="14" x2="21" y2="3"/>
-      </svg>
+      Open PDF<span class="sr-only"> in a new tab</span>
     </Button>
   </div>
 
   <section aria-labelledby="experience" class="pb-10">
     <h2 id="experience" class={sectionHeading}>Experience</h2>
-    <div class="mt-4">
-      <Timeline items={experience} />
-    </div>
+    <Timeline items={experience} files={workFiles} />
   </section>
 
   <section aria-labelledby="education" class="pb-10">
     <h2 id="education" class={sectionHeading}>Education</h2>
-    <div class="mt-4">
-      <Timeline items={education} />
-    </div>
+    <Timeline items={education} />
   </section>
 
-  <section aria-labelledby="awards" class="pb-10">
-    <h2 id="awards" class={sectionHeading}>Awards</h2>
-    <div class="mt-4">
-      <AchievementList items={awards} />
-    </div>
-  </section>
-
-  <section aria-labelledby="skills" class="pb-4">
+  <section aria-labelledby="skills" class="pb-10">
     <h2 id="skills" class={sectionHeading}>Skills</h2>
-    <div class="mt-4">
-      <SkillsGrid groups={skills} />
-    </div>
+    <SkillsGrid groups={skills} />
+  </section>
+
+  <section aria-labelledby="awards" class="pb-4">
+    <h2 id="awards" class={sectionHeading}>Awards</h2>
+    <AchievementList items={awards} compact />
+    <p class="mt-2">
+      <a href="/research/#awards" class="link inline-block py-1">Award details and photos</a>
+    </p>
   </section>
 </Base>

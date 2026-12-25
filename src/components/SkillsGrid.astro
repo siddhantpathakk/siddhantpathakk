@@ -8,9 +8,9 @@ interface Props {
 const { groups } = Astro.props;
 ---
 
-<dl class="space-y-3">
+<dl class="mt-2 divide-y divide-rule">
   {groups.map((g) => (
-    <div>
+    <div class="grid gap-x-4 py-2.5 sm:grid-cols-[8rem_1fr]">
       <dt class="font-semibold">{g.title}</dt>
       <dd class="text-soft">{g.items.join(', ')}</dd>
     </div>

@@ -6,74 +6,115 @@ export interface WorkProjectItem {
   href?: string;
   /** Headline figure for the home page's selected work; taken from the highlights. */
   figure?: { value: string; label: string };
+  /** Diff lines restating the highlights. `before` only where the highlights give a real earlier value. */
+  changes?: { before?: string; after: string }[];
 }
 
-// Figures as of October 2026, rounded for public use.
+// Figures as of December 2026, rounded for public use.
 export const workProjects: WorkProjectItem[] = [
   {
-    slug: 'agent-builder',
-    title: 'Agent Builder',
-    pitch: 'Describe a task in plain English, get a tested AI workflow.',
+    slug: 'ai-agent-platform',
+    title: 'AI Agent Platform',
+    pitch: 'Type the chore. Get a tested workflow back.',
     highlights: [
-      'Picks the tools, designs the steps and test-runs the draft. No code or prompts needed. The median build reaches a tested workflow in about 6 minutes.',
-      'Over 2,000 workflows saved for tasks like document extraction, reconciliation, invoice checks and FX rate tables. Most runs come from workflows staff reuse.',
-      'Tests workflows during the build: 94% of test runs pass, and 95–99% of production runs succeed each month.',
+      'Picks the tools, designs the steps and test-runs the draft on the user’s own file. No code needed. A tested workflow is ready in a median 6 minutes.',
+      'Over 1,900 staff have used it, and more than 1,800 workflows are live. They chain tools such as PDF reading, spreadsheet analysis, web search, email, SharePoint and Teams.',
+      'Over 6,600 production runs at a 95% success rate.',
     ],
-    figure: { value: '2,000+', label: 'workflows saved' },
+    changes: [
+      { after: 'tested workflow in 6 minutes (median)' },
+      { after: '1,800+ live workflows' },
+    ],
+    figure: { value: '1,800+', label: 'live workflows' },
   },
   {
-    slug: 'commercial-insights-copilot',
-    title: 'Commercial Insights Copilot',
-    pitch: 'Ask commercial data a question, get an analyst’s answer.',
+    slug: 'ai-commercial-copilot',
+    title: 'AI Commercial Copilot',
+    pitch: 'Your market scan is waiting when you log in.',
     highlights: [
-      'Reads commercial Tableau sources and the data warehouse, runs the analysis in Python and explains the result. The median answer arrives in under a minute.',
-      'Starts a daily market scan at each analyst’s login. It covers load factor, bookings, competitor data and news, and lands in about 6 minutes.',
-      'Built for deep analysis, not lookups. It has run thousands of Python analyses and tens of thousands of data requests.',
-    ],
-  },
-  {
-    slug: 'action-with-data',
-    title: 'Action with Data',
-    pitch: 'Upload a spreadsheet, get the analysis done.',
-    highlights: [
-      'Writes and runs sandboxed Python over up to 15 files and 1M rows, then returns tables, charts and files. Used by staff in over 100 departments and stations.',
-      '99.74% of code jobs run without a system error, and the median script runs in under a second.',
-      'Next version: department-owned skills go live in 30 seconds with no deployment. Prompt caching cut coding-agent input cost by 70–87% in tests.',
+      'Answers revenue, pricing and network planning questions by querying dashboards and the data warehouse, then runs the analysis. The median answer arrives in under a minute.',
+      'Runs a market scan at each analyst’s login, and gives each commercial team its own skills, knowledge and memory.',
+      '92 users in 34 departments have asked over 8,000 questions.',
     ],
   },
   {
-    slug: 'agent360-smart-search',
-    title: 'Agent360 Smart Search',
-    pitch: 'Ask the manuals, get a cited answer in seconds.',
+    slug: 'agentic-data-analyst',
+    title: 'Agentic Data Analyst',
+    pitch: 'Drop in a spreadsheet. Skip the formulas.',
     highlights: [
-      'Answers travel agents’ questions from over 500 pages of manuals with page citations. The median answer takes about 18 seconds, against about 2 days for a sales-support enquiry.',
-      'Hybrid retrieval, reranking and an AI reviewer that falls back to the public knowledge base. 99.8% of searches return an answer.',
-      'About 13,000 searches, used every day since launch. It runs serverless, and 99.82% of searches finish without a system error.',
+      'Writes and runs Python in an in-house sandbox, so company files never leave the company cloud. Every script is safety-checked and runs with no network access.',
+      'Each department keeps its own skills, knowledge and memory. The agent loads only what a question needs, and a reviewed change goes live in 30 seconds.',
+      'Over 1,200 staff in more than 100 departments and stations have asked 32,000+ questions.',
     ],
-    href: 'https://agent360.singaporeair.com/en_UK/us/index',
-    figure: { value: '18 s', label: 'median cited answer, vs ~2 days' },
+  },
+  {
+    slug: 'travel-agent-assistant',
+    title: 'AI Answer Assistant for Travel Agents',
+    pitch: 'Ask the manuals. Get the answer and the page.',
+    highlights: [
+      'Answers travel agents’ questions from 538 pages of manuals with page citations, in a median 19 seconds.',
+      'A second AI checks each draft answer before it is shown.',
+      'Over 15,000 questions since March 2026, used every day since launch, and 99.4% answered.',
+    ],
+    changes: [
+      { after: 'cited answer in 19 seconds (median)' },
+      { after: '99.4% of questions answered' },
+    ],
+    figure: { value: '19 s', label: 'median cited answer' },
   },
   {
     slug: 'llm-gateway',
-    title: 'Enterprise LLM Gateway',
-    pitch: 'One governed front door to many AI models.',
+    title: 'Company-wide LLM Gateway',
+    pitch: 'Every AI model behind one front door.',
     highlights: [
-      'Routes tens of millions of model requests to 40+ models across 4 providers. Key models run on two clouds for resilience.',
-      'Teams get a key and a route in a median of 6 days. Active teams grew from 5 to over 50 between Nov 2025 and Mar 2026.',
-      'Owned the edge: an NGINX reverse proxy behind a web application firewall, configured with Ansible, with tenant-specific ACLs, per-tenant keys and a separate route for each group company.',
-      'Adds response caching, per-call cost logging and self-hosted open-weight models on vLLM. 99.55% of calls succeed, with a median response of 2.3 s.',
+      'One front door to AI models for every application: 470K+ requests a day, 137M+ to date, for 150 applications and over 100 teams a month.',
+      'Each application has its own key, every call is costed to its team, repeated calls are answered from a cache, and personal data is masked before any outside model sees it.',
+      'A new team goes live in a median 6 days. 99.98% server-side availability.',
     ],
-    figure: { value: '50+', label: 'teams on 40+ models' },
+    changes: [
+      { after: '150 applications, 100+ teams a month' },
+      { after: '99.98% server-side availability' },
+    ],
+    figure: { value: '100+', label: 'teams a month' },
   },
   {
-    slug: 'flight-recommender',
-    title: 'Flight Recommender',
-    pitch: 'Type one sentence, get priced flights.',
+    slug: 'ai-flight-search',
+    title: 'AI Flight Search',
+    pitch: 'Describe the trip. See the fares.',
     highlights: [
-      'An LLM pipeline reads intent, airports, dates, cabin and budget, then ranks live cash and miles fares. One search covers up to 5 destinations and a 2-month window.',
-      'Served millions of searches a year on SIA’s website, app and chatbot, and turns off-topic queries into guided replies, not errors.',
-      'Serverless by design: response time fell from about 6 to 4 seconds, and infrastructure cost fell about 90%.',
+      'Customers describe a trip in one sentence and see cash and miles fares together.',
+      'Searches grew 280% to 3.25 million in FY25/26.',
+      'Rebuilt to run only when used: response time fell from 6 to 4 seconds, and running cost fell about 90%.',
     ],
-    figure: { value: '~90%', label: 'lower infrastructure cost' },
+    changes: [
+      { before: 'response time 6 seconds', after: 'response time 4 seconds' },
+      { after: 'running cost down about 90%' },
+    ],
+    figure: { value: '~90%', label: 'lower running cost' },
+  },
+  {
+    slug: 'enterprise-rag',
+    title: 'Enterprise Agentic RAG',
+    pitch: 'Your team’s documents, now answering questions.',
+    highlights: [
+      'Built and owned as sole engineer. Handles 50+ document formats with parallel, LLM-free ingestion, atomic index publication and automatic rollback.',
+      'Indexes over 1.6 million pages and handles 20,000+ query requests a month.',
+    ],
+  },
+  {
+    slug: 'llm-hosting',
+    title: 'In-house LLM Hosting',
+    pitch: 'AI for sensitive data that never leaves home.',
+    highlights: [
+      'Hosted open-source LLMs on on-premise Mac Studio clusters, so teams with sensitive data can use AI without the data leaving the company.',
+    ],
+  },
+  {
+    slug: 'fraud-scoring',
+    title: 'Sign-up Fraud Scoring',
+    pitch: 'The sign-ups worth a second look, first.',
+    highlights: [
+      'A graph neural network blended with boosted trees links related sign-ups and ranks them for the fraud team, which uses it in its daily review.',
+    ],
   },
 ];
