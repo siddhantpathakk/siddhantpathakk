@@ -1,0 +1,153 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from './PageHeader.astro';
+import DiffFile from './DiffFile.astro';
+import DiffLine from './DiffLine.astro';
+import Stat from './Stat.astro';
+import FileTree from './FileTree.astro';
+import Arrow from './Arrow.astro';
+import { projectFiles } from '../data/files';
+import { projects } from '../data/projects';
+import { research } from '../data/research';
+import { workProjects } from '../data/work';
+import { site } from '../data/site';
+
+interface Props {
+  slug: string;
+  /** Page title override for /projects/. */
+  title?: string;
+}
+
+const { slug, title } = Astro.props;
+const file = projectFiles.find((f) => f.slug === slug)!;
+const work = workProjects.find((p) => p.slug === file.slug);
+const other = projects.find((p) => p.slug === file.slug);
+
+const [name, subtitle] = file.title.split(' — ');
+const lede = work?.pitch ?? subtitle;
+// One sentence per line, so the summary reads as a file.
+const lines = work?.highlights ?? other!.summary.split(/(?<=\.)\s+(?=[A-Z0-9“])/);
+const changes = work?.changes ?? [];
+// Research files read as question, method and outcome instead of one summary.
+const note = research[slug];
+const sections: [string, string[]][] = note
+  ? (
+      [
+        ['Question', note.question],
+        ['Method', note.method],
+        ['Result', note.result],
+        ['Recognition', note.recognition],
+      ] as const
+    )
+      .filter((row) => row[1])
+      .map(([term, text]) => [term, [text!]])
+  : [[work ? 'How it works' : 'About', lines]];
+
+const href = work?.href ?? other?.href;
+const linkLabel =
+  href?.replace(/\/$/, '') === site.socials.github
+    ? 'GitHub profile'
+    : href?.startsWith('https://github.com/')
+      ? 'Code on GitHub'
+      : 'Live site';
+
+const index = projectFiles.findIndex((f) => f.slug === file.slug);
+const neighbours = [
+  { file: projectFiles[index - 1], rel: 'prev', label: 'Previous' },
+  { file: projectFiles[index + 1], rel: 'next', label: 'Next' },
+];
+---
+
+<Base title={title ?? `${name} · Siddhant Pathak`} description={work?.pitch ?? lines[0]} wide>
+  <div class="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10">
+    <article class="min-w-0 lg:col-start-2 lg:row-start-1">
+      <details class="mt-3 rounded-lg border border-rule px-3.5 lg:hidden">
+        <summary class="min-h-11 cursor-pointer py-2.5 font-mono text-[13px]">All {projectFiles.length} projects</summary>
+        <div class="pb-3"><FileTree current={file.slug} /></div>
+      </details>
+      <nav aria-label="Breadcrumb" class="pt-4 font-mono text-[13px]">
+        <a href="/projects/" class="link inline-block py-2">projects</a>
+        <span class="text-soft" aria-hidden="true">/</span>
+        <a href={`/projects/#${file.group}`} class="link inline-block py-2">{file.group}</a>
+      </nav>
+      <div class="-mt-5">
+        <PageHeader title={name} lede={lede} />
+      </div>
+
+      {other && (
+        <ul aria-label="Tags" class="-mt-3 flex flex-wrap gap-1.5 font-mono text-[13px] text-soft">
+          {other.year && <li class="rounded border border-rule px-2 py-0.5">{other.year}</li>}
+          {other.tags.map((tag) => <li class="rounded border border-rule px-2 py-0.5">{tag}</li>)}
+        </ul>
+      )}
+
+      <DiffFile path={file.path} added={changes.length} removed={changes.filter((c) => c.before).length}>
+        {changes.length > 0 && (
+          <>
+            <h3 class="hunk"><span aria-hidden="true">@@ </span>Changes<span aria-hidden="true"> @@</span></h3>
+            <div class="py-1.5">
+              {changes.map((c) => (
+                <>
+                  {c.before && <DiffLine type="del"><Stat text={c.before} /></DiffLine>}
+                  <DiffLine type="add"><Stat text={c.after} /></DiffLine>
+                </>
+              ))}
+            </div>
+          </>
+        )}
+        {sections.map(([term, texts]) => (
+          <>
+            <h3 class="hunk"><span aria-hidden="true">@@ </span>{term}<span aria-hidden="true"> @@</span></h3>
+            <div class="py-1.5">
+              {texts.map((line) => <DiffLine as="p"><Stat text={line} /></DiffLine>)}
+            </div>
+          </>
+        ))}
+      </DiffFile>
+
+
+      {href && (
+        <p class="mt-3">
+          <a href={href} class="link group inline-flex min-h-11 items-center gap-1">
+            {linkLabel} <Arrow direction="up-right" />
+          </a>
+        </p>
+      )}
+
+      <nav aria-label="Previous and next project" class="mt-10 grid gap-3 pb-12 sm:grid-cols-2">
+        {neighbours.map(({ file: n, rel, label }) =>
+          n ? (
+            <a
+              href={n.href}
+              rel={rel}
+              class:list={['rounded-lg border border-rule px-3.5 py-2.5 hover:bg-surface', rel === 'next' && 'sm:col-start-2 sm:text-right']}
+            >
+              <span class="block text-[13px] text-soft">{label}</span>
+              <span class="block font-semibold">{n.title.split(' — ')[0]}</span>
+              <span class="block font-mono text-[13px] text-soft wrap-anywhere">{n.path}</span>
+            </a>
+          ) : null,
+        )}
+      </nav>
+    </article>
+
+    {/* After the article in the source, so keyboard and screen reader users reach the project first. */}
+    <aside class="hidden lg:col-start-1 lg:row-start-1 lg:block lg:pt-8">
+      <FileTree current={file.slug} />
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .hunk {
+    padding: 0.25rem 0.875rem;
+    border-bottom: 1px solid var(--r);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--m);
+  }
+
+  div + .hunk {
+    border-top: 1px solid var(--r);
+  }
+</style>

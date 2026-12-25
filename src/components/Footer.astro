@@ -9,6 +9,10 @@ const socials = [
 ];
 
 const { wide = false } = Astro.props;
+
+// Pages are static and a deploy rebuilds them, so the build date is the deploy date.
+const built = new Date();
+const updated = built.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Singapore' });
 ---
 
 <footer class:list={['mx-auto px-5 pb-8 pt-12 text-[14px] text-soft', wide ? 'max-w-[68rem]' : 'max-w-[52rem]']}>
@@ -18,4 +22,5 @@ const { wide = false } = Astro.props;
       {socials.map((s) => <li><a href={s.href} class="link inline-block py-1">{s.label}</a></li>)}
     </ul>
   </div>
+  <p class="mt-2 text-[13px]">Last updated <time datetime={built.toISOString()}>{updated}</time></p>
 </footer>

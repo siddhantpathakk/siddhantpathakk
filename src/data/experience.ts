@@ -22,12 +22,8 @@ export const experience: ExperienceItem[] = [
     company: 'Singapore Airlines',
     companyUrl: 'https://www.singaporeair.com',
     current: true,
-    highlights: [
-      'Lead engineer on an AI agent platform that turns plain-English requests into tested workflows.',
-      'Architected the current company-wide LLM gateway, with per-team cost tracking and personal-data masking.',
-      'Built and run a cited AI answer assistant for B2B travel agents.',
-      'Re-architected the AI flight search, cutting running cost and response time.',
-    ],
+    // The project pages listed under this role carry the detail.
+    highlights: [],
   },
 ];
 

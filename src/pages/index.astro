@@ -1,4 +1,5 @@
 ---
+import Stat from '../components/Stat.astro';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import DiffFile from '../components/DiffFile.astro';
@@ -97,7 +98,7 @@ const personLd = {
         {featured.map((p) => (
           <div class="card grid">
             <DiffFile
-              path={`work/${p.slug}`}
+              path={`${p.company}/${p.slug}`}
               href={`/projects/${p.slug}/`}
               level={3}
               added={p.changes?.length}
@@ -107,8 +108,8 @@ const personLd = {
               <DiffLine><span class="text-soft">{roles[p.slug]}</span></DiffLine>
               {p.changes?.map((c) => (
                 <>
-                  {c.before && <DiffLine type="del">{c.before}</DiffLine>}
-                  <DiffLine type="add">{c.after}</DiffLine>
+                  {c.before && <DiffLine type="del"><Stat text={c.before} /></DiffLine>}
+                  <DiffLine type="add"><Stat text={c.after} /></DiffLine>
                 </>
               ))}
             </DiffFile>
@@ -117,23 +118,21 @@ const personLd = {
       </div>
       <p class="mt-3 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1">
         <a href="/projects/" class="link inline-block py-1">All {projectFiles.length} projects</a>
-        <span class="text-[13px] text-soft">Work figures as of December 2026, rounded.</span>
       </p>
     </section>
 
     <section aria-labelledby="research" class="mt-10">
       <h2 id="research" class="text-[17px] font-semibold">Research</h2>
-      <DiffFile path="research/" href="/research/" level={3}>
+      <DiffFile path="research/" href="/projects/tagon/" level={3}>
         <ul class="py-1">
           {research.map((r) => (
             <DiffLine as="li">
               <a href={`/projects/${r.slug}/`} class="link font-semibold">{r.name}</a>{r.topic && <span class="font-semibold">: {r.topic}</span>}
-              <span class="block text-soft">{r.first}</span>
+              <span class="block text-soft"><Stat text={r.first} /></span>
             </DiffLine>
           ))}
         </ul>
       </DiffFile>
-      <p class="mt-3"><a href="/research/" class="link inline-block py-1">Questions, methods and results</a></p>
     </section>
 
     <section aria-labelledby="education" class="mt-10">

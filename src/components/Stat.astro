@@ -1,0 +1,8 @@
+---
+/** A sentence with its key figures highlighted like a word-level diff. */
+import { splitStats } from '../data/stats';
+
+const { text } = Astro.props;
+---
+
+{splitStats(text).map((part, i) => (i % 2 ? <mark class="stat">{part}</mark> : part))}

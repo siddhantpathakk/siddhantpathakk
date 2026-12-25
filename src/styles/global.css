@@ -183,6 +183,15 @@ button {
   overflow-wrap: anywhere;
 }
 
+.stat {
+  padding-inline: 0.2em;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--add) 18%, transparent);
+  color: inherit;
+  font-weight: 700;
+}
+.ln.del .stat { background: color-mix(in srgb, var(--del) 20%, transparent); }
+
 .ln.add { background-color: var(--add-bg); }
 .ln.del { background-color: var(--del-bg); }
 .ln.add .ln-sign { color: var(--add); }

@@ -1,0 +1,19 @@
+---
+/** Projects opens straight on the first file; the tree beside it is the index. */
+import ProjectView from '../../components/ProjectView.astro';
+import { projectFiles } from '../../data/files';
+
+const targets = Object.fromEntries([
+  ['work', projectFiles[0].href],
+  ...[...projectFiles].reverse().map((f) => [f.group, f.href]),
+  ...projectFiles.map((f) => [f.slug, f.href]),
+]);
+---
+
+<ProjectView slug={projectFiles[0].slug} title="Projects · Siddhant Pathak" />
+
+{/* Old /projects/#slug links land on that project's page. */}
+<script define:vars={{ targets }}>
+  const target = targets[location.hash.slice(1)];
+  if (target) location.replace(target);
+</script>

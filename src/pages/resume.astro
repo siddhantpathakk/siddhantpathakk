@@ -9,9 +9,9 @@ import { site } from '../data/site';
 import { experience, education } from '../data/experience';
 import { awards } from '../data/achievements';
 import { skills } from '../data/skills';
-import { projectFiles } from '../data/files';
+import { projectFiles, companies } from '../data/files';
 
-const workFiles = projectFiles.filter((f) => f.group === 'work');
+const workFiles = projectFiles.filter((f) => companies.includes(f.group));
 const sectionHeading = 'text-lg font-semibold tracking-tight';
 ---
 
@@ -26,8 +26,7 @@ const sectionHeading = 'text-lg font-semibold tracking-tight';
   />
 
   <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pb-8">
-    <Button href={site.resumeUrl} download>Download PDF</Button>
-    <Button href={site.resumeUrl} target="_blank" rel="noopener" variant="secondary">
+    <Button href={site.resumeUrl} target="_blank" rel="noopener">
       Open PDF<span class="sr-only"> in a new tab</span>
     </Button>
   </div>
@@ -49,9 +48,6 @@ const sectionHeading = 'text-lg font-semibold tracking-tight';
 
   <section aria-labelledby="awards" class="pb-4">
     <h2 id="awards" class={sectionHeading}>Awards</h2>
-    <AchievementList items={awards} compact />
-    <p class="mt-2">
-      <a href="/research/#awards" class="link inline-block py-1">Award details and photos</a>
-    </p>
+    <AchievementList items={awards} />
   </section>
 </Base>

@@ -1,4 +1,6 @@
 export interface WorkProjectItem {
+  /** Employer's folder name. A new employer gets its own folder. */
+  company: string;
   slug: string;
   title: string;
   pitch: string;
@@ -13,6 +15,7 @@ export interface WorkProjectItem {
 // Figures as of December 2026, rounded for public use.
 export const workProjects: WorkProjectItem[] = [
   {
+    company: 'singapore-airlines',
     slug: 'ai-agent-platform',
     title: 'AI Agent Platform',
     pitch: 'Type the chore. Get a tested workflow back.',
@@ -28,6 +31,7 @@ export const workProjects: WorkProjectItem[] = [
     figure: { value: '1,800+', label: 'live workflows' },
   },
   {
+    company: 'singapore-airlines',
     slug: 'ai-commercial-copilot',
     title: 'AI Commercial Copilot',
     pitch: 'Your market scan is waiting when you log in.',
@@ -38,6 +42,7 @@ export const workProjects: WorkProjectItem[] = [
     ],
   },
   {
+    company: 'singapore-airlines',
     slug: 'agentic-data-analyst',
     title: 'Agentic Data Analyst',
     pitch: 'Drop in a spreadsheet. Skip the formulas.',
@@ -48,6 +53,7 @@ export const workProjects: WorkProjectItem[] = [
     ],
   },
   {
+    company: 'singapore-airlines',
     slug: 'travel-agent-assistant',
     title: 'AI Answer Assistant for Travel Agents',
     pitch: 'Ask the manuals. Get the answer and the page.',
@@ -63,6 +69,7 @@ export const workProjects: WorkProjectItem[] = [
     figure: { value: '19 s', label: 'median cited answer' },
   },
   {
+    company: 'singapore-airlines',
     slug: 'llm-gateway',
     title: 'Company-wide LLM Gateway',
     pitch: 'Every AI model behind one front door.',
@@ -78,6 +85,7 @@ export const workProjects: WorkProjectItem[] = [
     figure: { value: '100+', label: 'teams a month' },
   },
   {
+    company: 'singapore-airlines',
     slug: 'ai-flight-search',
     title: 'AI Flight Search',
     pitch: 'Describe the trip. See the fares.',
@@ -93,6 +101,7 @@ export const workProjects: WorkProjectItem[] = [
     figure: { value: '~90%', label: 'lower running cost' },
   },
   {
+    company: 'singapore-airlines',
     slug: 'enterprise-rag',
     title: 'Enterprise Agentic RAG',
     pitch: 'Your team’s documents, now answering questions.',
@@ -102,6 +111,7 @@ export const workProjects: WorkProjectItem[] = [
     ],
   },
   {
+    company: 'singapore-airlines',
     slug: 'llm-hosting',
     title: 'In-house LLM Hosting',
     pitch: 'AI for sensitive data that never leaves home.',
@@ -110,6 +120,7 @@ export const workProjects: WorkProjectItem[] = [
     ],
   },
   {
+    company: 'singapore-airlines',
     slug: 'fraud-scoring',
     title: 'Sign-up Fraud Scoring',
     pitch: 'The sign-ups worth a second look, first.',

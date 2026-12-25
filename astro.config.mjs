@@ -7,8 +7,9 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://siddhantpathakk.com',
   integrations: [sitemap()],
-  // Skills and awards now live on the resume page; keep the old URLs working.
+  // Keep old URLs working: research is a folder under projects, the rest is on the resume.
   redirects: {
+    '/research': '/projects/tagon/',
     '/skills': '/resume/#skills',
     '/achievements': '/resume/#awards',
   },

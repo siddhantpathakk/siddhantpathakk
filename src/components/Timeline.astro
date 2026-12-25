@@ -1,5 +1,6 @@
 ---
 /** Experience or education drawn as entries in `git log --graph`. */
+import Stat from './Stat.astro';
 import type { ExperienceItem, EducationItem } from '../data/experience';
 
 interface Props {
@@ -31,18 +32,20 @@ function linkify(text: string, links: { label: string; href: string }[] = []) {
           <p>
             {item.companyUrl ? <a href={item.companyUrl} class="link">{item.company}</a> : item.company}
           </p>
-          <ul class="mt-2 max-w-[66ch] list-disc space-y-1.5 pl-5 marker:text-soft">
+          {item.highlights.length > 0 && (
+            <ul class="mt-2 max-w-[66ch] list-disc space-y-1.5 pl-5 marker:text-soft">
             {item.highlights.map((h) => (
               <li>
                 {linkify(h, item.links).map((seg) =>
-                  seg.href ? <a href={seg.href} class="link">{seg.value}</a> : seg.value,
+                  seg.href ? <a href={seg.href} class="link">{seg.value}</a> : <Stat text={seg.value} />,
                 )}
               </li>
             ))}
           </ul>
+          )}
           {item.current && files.length > 0 && (
             <div class="mt-4">
-              <p class="font-semibold">Project pages</p>
+              <p class="font-semibold">Work projects</p>
               <ul class="mt-1 flex flex-wrap gap-x-5">
                 {files.map((f) => (
                   <li><a href={f.href} class="link inline-block py-1">{f.title}</a></li>

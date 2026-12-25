@@ -1,16 +1,15 @@
 ---
-import { projectFiles } from '../data/files';
+import { projectFiles, folders as projectFolders } from '../data/files';
 
 const { current } = Astro.props;
-const groups = ['work', 'research', 'side'] as const;
 ---
 
 <nav aria-label="Project files" class="font-mono text-[13px] leading-5">
-  {groups.map((group) => (
+  {projectFolders.map((name) => (
     <>
-      <p class="mt-4 font-semibold first:mt-0" id={`tree-${group}`}>{group}/</p>
-      <ul aria-labelledby={`tree-${group}`} class="mt-1">
-        {projectFiles.filter((f) => f.group === group).map((f) => (
+      <p class="mt-4 font-semibold first:mt-0" id={`tree-${name}`}>{name}/</p>
+      <ul aria-labelledby={`tree-${name}`} class="mt-1">
+        {projectFiles.filter((f) => f.group === name).map((f) => (
           <li>
             <a
               href={f.href}

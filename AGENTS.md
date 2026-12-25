@@ -9,7 +9,7 @@ This repo is the GitHub profile repo and an Astro site (Astro 5, Tailwind v4). A
 - Preview the build: `npm run preview`
 
 ## Layout
-- Pages: `/`, `/projects/`, `/projects/[slug]/`, `/research/`, `/resume/`, 404.
+- Pages: `/`, `/projects/`, `/projects/[slug]/`, `/resume/`, 404.
 - All facts live in `src/data/`. `files.ts` orders the project "files". `work.ts` `changes` holds the diff lines.
 - `DiffFile.astro` and `DiffLine.astro` draw the diff boxes. `FileTree.astro` is the project sidebar.
 
